@@ -170,7 +170,9 @@ document.addEventListener('visibilitychange',()=>{if(!on)return;if(au)document.h
 function type(el,t,d0){el.innerHTML='';[...t].forEach((c,k)=>{const s=document.createElement('span');s.className='ch';s.textContent=c==' '?'\u00a0':c;s.style.animationDelay=d0+k*.09+'s';el.appendChild(s)})}
 let opened=false;function openBook(){if(opened)return;opened=true;startMusic();$('#bk').classList.add('open');$('#tp').style.opacity=0;$('#intro').classList.add('go');for(let k=0;k<5;k++)setTimeout(()=>gold(14),400+k*500);
 setTimeout(()=>{document.body.classList.add('on');document.body.classList.remove('lock');type($('#n1'),'Uddhav Pawar',.2);type($('#n2'),'Nikita Tidole',1.6);$('#intro').classList.add('fade');for(let k=0;k<6;k++)setTimeout(()=>burst('p',7),k*900)},2600);setTimeout(()=>$('#intro').remove(),3300)}
-$('#bk').onclick=openBook;
+// $('#bk').onclick=openBook;
+$('#intro').addEventListener('click',openBook);
+$('#intro').addEventListener('touchend',e=>{e.preventDefault();openBook()},{passive:false});
 /* pull scroll */
 const sh=$('#sh'),rl=$('#rl'),SH=300;let pr=0,done=false;
 function setP(p){pr=p;sh.style.clipPath=`inset(0 0 ${(1-p)*100}% 0)`;rl.style.transform=`translateY(${p*SH}px)`}
